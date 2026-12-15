@@ -1,0 +1,1705 @@
+[
+  {
+    "id": "ADM-201",
+    "title": "Listagem e gestão de administradores pelo master",
+    "description": "Listagem e gestão de administradores pelo master. Depende de AUTH-104.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "AUTH-104"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Master cria, edita e desativa administradores.",
+      "Master permanece ativo e com role imutável.",
+      "Admin e colaborador têm acesso bloqueado inclusive por API direta.",
+      "Primeira listagem estabelece tabela, formulário, filtros, busca, paginação e estados reutilizáveis."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 2.",
+      "completed_steps": [
+        "API restrita ao master com paginação, busca, filtros, criação, edição e desativação transacional.",
+        "Interface com tabela, filtros na URL, formulário e confirmação de desativação.",
+        "Cobertura HTTP/PostgreSQL e jornada de navegador adicionadas.",
+        "Corrigido o foco inicial do diálogo e revalidadas a navegação por teclado, a listagem responsiva e a jornada de administração.",
+        "Aprovação humana registrada conforme mensagem do desenvolvedor.",
+        "Conta master provisionada no Compose local para testes manuais. A reexecução preservou a conta existente.",
+        "Revalidação do fluxo de administradores após extração do padrão comum para ADM-202.",
+        "Feedback de navegação atendido. Menu por papel e atalhos da área administrativa revalidados no navegador, inclusive na instância local com a conta master provisionada.",
+        "Registrada a nova aprovação humana após a correção de navegação.",
+        "Suíte de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        "README.md",
+        "backend/app/main.py",
+        "backend/app/users/administration.py",
+        "backend/app/users/routes.py",
+        "backend/app/users/schemas.py",
+        "backend/tests/test_auth.py",
+        "frontend/e2e/administrators.spec.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/components/ui/data-table.tsx",
+        "frontend/src/components/ui/form-dialog.tsx",
+        "frontend/src/features/account/account-page.tsx",
+        "frontend/src/features/account/identity-fields.ts",
+        "frontend/src/features/administrators/administrator-form.tsx",
+        "frontend/src/features/administrators/administrators-page.tsx",
+        "frontend/src/index.css",
+        "frontend/src/components/layout/app-shell.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/e2e/navigation.spec.ts",
+        "frontend/src/features/user-management/managed-users-page.tsx"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T12:03:14-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make test-e2e",
+          "output": "PostgreSQL: 15 testes passaram. Playwright: 8 passaram e 1 falhou ao localizar e conferir o foco inicial do formulário de administrador.",
+          "result": "failed",
+          "date": "2026-12-09T00:32:17.220979+00:00",
+          "error_summary": "A interação do diálogo pôs Fechar antes do formulário na ordem de foco. O teste agora consulta o nome acessível do campo e o botão Fechar sucede o formulário na ordem do DOM."
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T00:33:42.071834+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript concluíram sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T00:33:42.071834+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:33:42.071834+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 passaram. 13 testes de integração executados separadamente no ambiente PostgreSQL.",
+          "result": "passed",
+          "date": "2026-12-09T00:33:42.071834+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:33:42.071834+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes Vitest passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:33:42.071834+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:33:42.071834+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "15 testes backend com PostgreSQL e 9 jornadas Playwright passaram. Listagem exercitada a 390, 768 e 1440 px.",
+          "result": "passed",
+          "date": "2026-12-09T00:33:42.071834+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make seed-master (duas execuções)",
+          "output": "Primeira execução criou a conta master; segunda preservou a conta.",
+          "result": "passed",
+          "date": "2026-12-09T00:48:15.552414+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "Smoke HTTP pelo frontend local",
+          "output": "Login aceito; /api/auth/me retornou papel master e /api/admin/administrators respondeu 200.",
+          "result": "passed",
+          "date": "2026-12-09T00:48:15.552414+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 18 integrações foram executadas no PostgreSQL pelo make test-e2e.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "20 testes backend com PostgreSQL e 11 jornadas Playwright passaram, incluindo administradores e colaboradores.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "Playwright em 127.0.0.1:5173, cenário a 1440 px antes da correção",
+          "output": "O master autenticou, mas o teste falhou porque Área administrativa estava ausente da Navegação principal.",
+          "result": "failed",
+          "date": "2026-12-09T01:06:08.325558+00:00",
+          "error_summary": "A barra lateral mostrava somente Início. Os destinos de gestão estavam nos links internos da área administrativa."
+        },
+        {
+          "command": "make test-e2e (primeira execução após a correção)",
+          "output": "Os cenários novos de menu passaram. Logins adicionais consumiram o limite compartilhado do ambiente E2E e afetaram cenários de autenticação.",
+          "result": "failed",
+          "date": "2026-12-09T01:07:52.029740+00:00",
+          "error_summary": "A cobertura do menu em desktop e celular foi integrada ao cenário existente de autenticação do master e reutiliza uma sessão. O limite permaneceu configurado como antes."
+        },
+        {
+          "command": "Playwright navigation.spec.ts em 127.0.0.1:5173",
+          "output": "Validação com master existente passou. A sessão percorreu todos os links e conferiu o conteúdo a 1440 e 390 px.",
+          "result": "passed",
+          "date": "2026-12-09T01:07:52.029740+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 19 integrações executadas separadamente com PostgreSQL.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "21 testes backend com PostgreSQL e 12 testes Playwright passaram, incluindo login, recuperação, restrições por papel e navegação por menu em desktop e celular.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 2: lint, formatação, tipos, 8 testes na suíte base, 7 Vitest, 33 testes com PostgreSQL, 12 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:03:14-03:00",
+          "error_summary": ""
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "decisao": "Aprovação explícita do desenvolvedor nesta revisão.",
+          "ressalva": "O desenvolvedor vai testar após o provisionamento da conta master. Eventuais problemas encontrados poderão reabrir a task.",
+          "solicitacao": "Antecipar e executar uma seed da conta master no ambiente local para os testes.",
+          "data": "2026-12-09T00:47:13.316660+00:00"
+        },
+        {
+          "pedido": "Master só vê Início na barra lateral após entrar; a área administrativa não oferece um caminho claro. Corrigir o menu e validar no navegador o conteúdo das páginas acessadas.",
+          "reproducao": "No Compose local, Chromium mostrou somente Início no menu pós-login. As três telas estavam acessíveis por links dentro da página de área administrativa.",
+          "data": "2026-12-09T01:03:55.882930+00:00"
+        },
+        {
+          "decisao": "Aprovada a revisão atual após a correção do menu.",
+          "referencia": "Confirmação explícita do desenvolvedor para as quatro tarefas validadas no commit 94c8806.",
+          "data": "2026-12-09T01:17:10.097998+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ADM-202",
+    "title": "Gestão de colaboradores",
+    "description": "Gestão de colaboradores. Depende de ADM-201.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "ADM-201"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "supabase-postgres-best-practices",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Master e admin gerenciam colaboradores usando o padrão comum.",
+      "Desativação revoga sessões, impede novas reservas e preserva histórico.",
+      "RBAC impede escalada de privilégio e o e-mail continua único entre ativos e inativos."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 2.",
+      "completed_steps": [
+        "Gestão de colaboradores disponível para master e admin com busca e filtros.",
+        "Operações limitadas ao papel da rota, com desativação e revogação transacionais.",
+        "Testes de API e navegador adicionados.",
+        "Validada a autorização de master/admin, a revogação de access e refresh e a unicidade de e-mail no PostgreSQL.",
+        "Feedback de navegação atendido. Menu por papel e atalhos da área administrativa revalidados no navegador, inclusive na instância local com a conta master provisionada.",
+        "Registrada a nova aprovação humana após a correção de navegação.",
+        "RES-201 e a suíte de fechamento verificaram a rejeição de novas reservas para colaborador inativo e a preservação do histórico.",
+        "Suíte de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        "README.md",
+        "backend/app/main.py",
+        "backend/app/users/administration.py",
+        "backend/app/users/routes.py",
+        "backend/app/users/schemas.py",
+        "backend/tests/test_auth.py",
+        "frontend/e2e/collaborators.spec.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/features/account/account-page.tsx",
+        "frontend/src/features/user-management/managed-user-form.tsx",
+        "frontend/src/features/user-management/managed-users-page.tsx",
+        "frontend/src/components/layout/app-shell.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/e2e/navigation.spec.ts"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T12:03:14-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 18 integrações foram executadas no PostgreSQL pelo make test-e2e.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "20 testes backend com PostgreSQL e 11 jornadas Playwright passaram, incluindo administradores e colaboradores.",
+          "result": "passed",
+          "date": "2026-12-09T00:51:35.670678+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "Playwright em 127.0.0.1:5173, cenário a 1440 px antes da correção",
+          "output": "O master autenticou, mas o teste falhou porque Área administrativa estava ausente da Navegação principal.",
+          "result": "failed",
+          "date": "2026-12-09T01:06:08.325558+00:00",
+          "error_summary": "A barra lateral mostrava somente Início. Os destinos de gestão estavam nos links internos da área administrativa."
+        },
+        {
+          "command": "make test-e2e (primeira execução após a correção)",
+          "output": "Os cenários novos de menu passaram. Logins adicionais consumiram o limite compartilhado do ambiente E2E e afetaram cenários de autenticação.",
+          "result": "failed",
+          "date": "2026-12-09T01:07:52.029740+00:00",
+          "error_summary": "A cobertura do menu em desktop e celular foi integrada ao cenário existente de autenticação do master e reutiliza uma sessão. O limite permaneceu configurado como antes."
+        },
+        {
+          "command": "Playwright navigation.spec.ts em 127.0.0.1:5173",
+          "output": "Validação com master existente passou. A sessão percorreu todos os links e conferiu o conteúdo a 1440 e 390 px.",
+          "result": "passed",
+          "date": "2026-12-09T01:07:52.029740+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 19 integrações executadas separadamente com PostgreSQL.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "21 testes backend com PostgreSQL e 12 testes Playwright passaram, incluindo login, recuperação, restrições por papel e navegação por menu em desktop e celular.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 2: lint, formatação, tipos, 8 testes na suíte base, 7 Vitest, 33 testes com PostgreSQL, 12 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:03:14-03:00",
+          "error_summary": ""
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "pedido": "Master só vê Início na barra lateral após entrar; a área administrativa não oferece um caminho claro. Corrigir o menu e validar no navegador o conteúdo das páginas acessadas.",
+          "reproducao": "No Compose local, Chromium mostrou somente Início no menu pós-login. As três telas estavam acessíveis por links dentro da página de área administrativa.",
+          "data": "2026-12-09T01:03:55.882930+00:00"
+        },
+        {
+          "decisao": "Aprovada a revisão atual após a correção do menu.",
+          "referencia": "Confirmação explícita do desenvolvedor para as quatro tarefas validadas no commit 94c8806.",
+          "data": "2026-12-09T01:17:10.097998+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ADM-203",
+    "title": "Gestão de categorias",
+    "description": "Gestão de categorias. Depende de ADM-201.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "ADM-201"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "supabase-postgres-best-practices",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Categorias têm nome normalizado e único, filtros e desativação lógica.",
+      "Categoria com recursos ativos permanece ativa.",
+      "A regra é garantida em transação e exercitada com recursos vinculados ao integrar ADM-204.",
+      "Normalizar o nome com trim e comparação sem distinguir maiúsculas e minúsculas, preservando acentos."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 2.",
+      "completed_steps": [
+        "Nomes validados com trim, comparação sem distinção de caixa e acentos preservados.",
+        "Desativação transacional consulta recursos ativos após bloquear a categoria.",
+        "A tabela de recursos foi antecipada para validar a integridade dos vínculos; operações de recursos e horários seguem em ADM-204.",
+        "Adicionadas validações HTTP e browser, incluindo reversão e reaplicação da migration.",
+        "Migração aplicada na instância local preservando a conta master. Acesso às três listagens confirmado.",
+        "Feedback de navegação atendido. Menu por papel e atalhos da área administrativa revalidados no navegador, inclusive na instância local com a conta master provisionada.",
+        "Registrada a nova aprovação humana após a correção de navegação.",
+        "ADM-204 e a suíte de fechamento verificaram no PostgreSQL a criação de recurso concorrente com a desativação da categoria.",
+        "Suíte de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        "README.md",
+        "backend/app/main.py",
+        "backend/app/categories/__init__.py",
+        "backend/app/categories/models.py",
+        "backend/app/categories/routes.py",
+        "backend/app/categories/service.py",
+        "backend/app/resources/__init__.py",
+        "backend/app/resources/models.py",
+        "backend/migrations/versions/0003_categories_resources.py",
+        "backend/tests/test_auth.py",
+        "backend/tests/test_identity.py",
+        "frontend/e2e/categories.spec.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/features/account/account-page.tsx",
+        "frontend/src/features/categories/categories-page.tsx",
+        "frontend/src/features/categories/category-form.tsx",
+        "frontend/src/components/layout/app-shell.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/e2e/navigation.spec.ts"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T12:03:14-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy sinalizou reatribuição com tipo opcional na edição de categoria.",
+          "result": "failed",
+          "date": "2026-12-09T00:54:25.455722+00:00",
+          "error_summary": "Tratado o valor retornado por Session.get antes de atribuir à variável de resposta."
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy sinalizou um retorno opcional de Session.get na conferência de vínculo do teste de categorias.",
+          "result": "failed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": "O teste usa uma variável própria e verifica que o recurso existe antes de conferir o vínculo."
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 19 integrações foram executadas no PostgreSQL pelo make test-e2e.",
+          "result": "passed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "21 testes backend com PostgreSQL e 12 jornadas Playwright passaram. A migração reverteu e reaplicou em schema descartável.",
+          "result": "passed",
+          "date": "2026-12-09T00:55:51.491129+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make dev && make migrate; smoke HTTP pelo frontend local",
+          "output": "O master existente autenticou. As listagens de administradores, colaboradores e categorias retornaram 200 no banco local atualizado.",
+          "result": "passed",
+          "date": "2026-12-09T00:56:07.561943+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "Playwright em 127.0.0.1:5173, cenário a 1440 px antes da correção",
+          "output": "O master autenticou, mas o teste falhou porque Área administrativa estava ausente da Navegação principal.",
+          "result": "failed",
+          "date": "2026-12-09T01:06:08.325558+00:00",
+          "error_summary": "A barra lateral mostrava somente Início. Os destinos de gestão estavam nos links internos da área administrativa."
+        },
+        {
+          "command": "make test-e2e (primeira execução após a correção)",
+          "output": "Os cenários novos de menu passaram. Logins adicionais consumiram o limite compartilhado do ambiente E2E e afetaram cenários de autenticação.",
+          "result": "failed",
+          "date": "2026-12-09T01:07:52.029740+00:00",
+          "error_summary": "A cobertura do menu em desktop e celular foi integrada ao cenário existente de autenticação do master e reutiliza uma sessão. O limite permaneceu configurado como antes."
+        },
+        {
+          "command": "Playwright navigation.spec.ts em 127.0.0.1:5173",
+          "output": "Validação com master existente passou. A sessão percorreu todos os links e conferiu o conteúdo a 1440 e 390 px.",
+          "result": "passed",
+          "date": "2026-12-09T01:07:52.029740+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 19 integrações executadas separadamente com PostgreSQL.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "21 testes backend com PostgreSQL e 12 testes Playwright passaram, incluindo login, recuperação, restrições por papel e navegação por menu em desktop e celular.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 2: lint, formatação, tipos, 8 testes na suíte base, 7 Vitest, 33 testes com PostgreSQL, 12 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:03:14-03:00",
+          "error_summary": ""
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "pedido": "Master só vê Início na barra lateral após entrar; a área administrativa não oferece um caminho claro. Corrigir o menu e validar no navegador o conteúdo das páginas acessadas.",
+          "reproducao": "No Compose local, Chromium mostrou somente Início no menu pós-login. As três telas estavam acessíveis por links dentro da página de área administrativa.",
+          "data": "2026-12-09T01:03:55.882930+00:00"
+        },
+        {
+          "decisao": "Aprovada a revisão atual após a correção do menu.",
+          "referencia": "Confirmação explícita do desenvolvedor para as quatro tarefas validadas no commit 94c8806.",
+          "data": "2026-12-09T01:17:10.097998+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ADM-204",
+    "title": "Recursos, política e horários semanais",
+    "description": "Recursos, política e horários semanais. Depende de ADM-203.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "ADM-203"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "supabase-postgres-best-practices",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Validar os campos, inclusive a imagem e a capacidade inteira positiva.",
+      "Intervalo 15/30/60/90/120, duração mínima/máxima positiva e múltipla do intervalo, mínimo ≤ máximo.",
+      "Ao menos um dia válido, uma janela por dia com início antes do fim, sem cruzar meia-noite.",
+      "UI permite aplicar o horário a dias selecionados.",
+      "Os guardas que consultam reservas são entregues em RES-201 e são obrigatórios para o fechamento da Sprint 2."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 2.",
+      "completed_steps": [
+        "Persistência de uma janela por dia com chaves estrangeiras e constraints.",
+        "API protegida por papel com validação de imagem, capacidade, duração e horários.",
+        "Escrita transacional bloqueia categoria de destino antes do recurso, em coordenação com ADM-203.",
+        "Menu, listagem, filtros e formulário de recursos integrados.",
+        "A interface aplica o mesmo horário aos dias selecionados e permite editar cada janela.",
+        "A criação concorrente de recurso e a desativação de categoria preservam o vínculo válido, verificadas no PostgreSQL.",
+        "Jornada de recursos, layout responsivo e acesso pelo master no Compose local verificados.",
+        "Campo de arquivo com prévia local imediata e imagem persistida exibida na edição.",
+        "Imagem validada pelo conteúdo e vinculada ao recurso no PostgreSQL. Edições sem arquivo preservam a imagem.",
+        "Feedback de upload atendido. Prévia local, persistência e preservação ao editar validadas; Compose local atualizado.",
+        "Registrada a aprovação humana da revisão com upload e prévia.",
+        "RES-201 e a suíte de fechamento verificaram os guardas de reservas futuras e em andamento na edição de política e desativação de recurso.",
+        "Suíte de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        "backend/app/main.py",
+        "backend/app/resources/models.py",
+        "backend/app/resources/routes.py",
+        "backend/app/resources/service.py",
+        "backend/migrations/versions/0004_resource_availability.py",
+        "backend/tests/test_identity.py",
+        "README.md",
+        "backend/tests/conftest.py",
+        "backend/tests/test_auth.py",
+        "backend/tests/test_resources.py",
+        "frontend/e2e/navigation.spec.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/src/components/ui/form-dialog.tsx",
+        "frontend/src/features/categories/categories-page.tsx",
+        "frontend/src/features/resources/resource-data.ts",
+        "frontend/src/features/resources/resource-form.tsx",
+        "frontend/src/features/resources/resources-page.tsx",
+        "frontend/src/features/resources/weekly-hours.tsx",
+        "backend/app/resources/images.py",
+        "backend/migrations/versions/0005_resource_image.py",
+        "backend/pyproject.toml",
+        "backend/uv.lock",
+        "frontend/src/features/resources/resource-image.tsx"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T12:03:14-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy apontou tipos de fixtures e dos resultados concorrentes.",
+          "result": "failed",
+          "date": "2026-12-09T01:26:36.539722+00:00",
+          "error_summary": "Adicionadas anotações e conversão dos códigos de status."
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint rejeitou caracteres de controle na expressão regular do validador de imagem.",
+          "result": "failed",
+          "date": "2026-12-09T01:26:36.539722+00:00",
+          "error_summary": "A validação inspeciona os caracteres diretamente e mantém a rejeição."
+        },
+        {
+          "command": "make test-e2e",
+          "output": "24 integrações de backend passaram em PostgreSQL e 11 testes de navegador passaram. A jornada do master aguardou uma categoria ausente das opções em cache.",
+          "result": "failed",
+          "date": "2026-12-09T01:26:36.539722+00:00",
+          "error_summary": "Preparada a categoria antes de iniciar o teste de navegação e carregar as opções."
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 22 integrações executadas separadamente com PostgreSQL.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "24 testes backend com PostgreSQL e 12 jornadas Playwright passaram. A migração foi revertida e reaplicada em schema descartável e o formulário foi validado a 320, 390, 768 e 1440 px.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make dev && make migrate; Playwright no Compose local",
+          "output": "Migração aplicada no banco de desenvolvimento. Master abriu Recursos pelo menu, listagem retornou HTTP 200 e o formulário exibiu política e horários.",
+          "result": "passed",
+          "date": "2026-12-09T01:28:41.197529+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend (primeira execução)",
+          "output": "A regra react-hooks/refs sinalizou a referência ao campo da imagem na preparação do evento de envio.",
+          "result": "failed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": "O envio agora chama o callback durante o evento do formulário. Lint e testes foram repetidos."
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 23 integrações executadas separadamente com PostgreSQL.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "25 testes backend com PostgreSQL e 12 jornadas Playwright passaram. Validados arquivo inválido, prévia decodificada antes de salvar, imagem persistida na edição, substituição e acesso por papel.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make dev && make migrate; Playwright no Compose local",
+          "output": "Migração aplicada no ambiente local. A conta master abriu o cadastro e visualizou a imagem selecionada em desktop e celular antes de salvar.",
+          "result": "passed",
+          "date": "2026-12-09T05:22:37.344910+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 2: lint, formatação, tipos, 8 testes na suíte base, 7 Vitest, 33 testes com PostgreSQL, 12 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:03:14-03:00",
+          "error_summary": ""
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "pedido": "Trocar o campo de URL ou caminho da imagem no cadastro de recursos por um upload e mostrar a imagem assim que for selecionada.",
+          "data": "2026-12-09T01:34:07.580092+00:00"
+        },
+        {
+          "decisao": "Aprovada a revisão atual de ADM-204 após a correção de upload e prévia.",
+          "referencia": "Confirmação explícita do desenvolvedor referente ao commit 5e43411.",
+          "data": "2026-12-09T05:29:13.079067+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RES-201",
+    "title": "Núcleo compartilhado, migrations, disponibilidade e escrita administrativa",
+    "description": "Núcleo compartilhado, migrations, disponibilidade e escrita administrativa. Depende de ADM-202 e ADM-204.",
+    "status": "finished",
+    "priority": "critical",
+    "dependencies": [
+      "ADM-202",
+      "ADM-204"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "supabase-postgres-best-practices",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Gera slots por data e duração, alinhados à abertura, excluindo passado e sobreposições.",
+      "Reserva exige colaborador e recurso ativos, finalidade de até 1.000 caracteres e período que caiba inteiramente na janela.",
+      "Admin aplica a mesma política.",
+      "Cancelamento antes do início registra autoria e horário e preserva o registro.",
+      "Consulta por colaborador respeita RBAC.",
+      "Edição de política ou horário rejeita invalidação de reservas futuras sem tratamento.",
+      "Desativação de recurso exige tratamento prévio das reservas futuras ou em andamento.",
+      "GiST usa [início,fim) e concorrência retorna 409 à escrita perdedora mantendo uma única reserva.",
+      "A administração só pode cancelar antes do início. Desativar recurso com reserva em andamento depois de seu encerramento.",
+      "Verificar permissões para criar btree_gist com o usuário de migration e testar a integridade em PostgreSQL real."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 2.",
+      "completed_steps": [
+        "Criada migration da tabela reservations, estados, autoria e exclusão GiST semiaberta.",
+        "Política de duração, janela e alinhamento compartilhada entre listagem de horários, criação e edição de recursos.",
+        "Escritas usam bloqueio recurso → colaborador ou reserva, conforme a operação.",
+        "Respostas normalizadas em UTC e disponibilidade validada por data em America/Bahia.",
+        "Concorrência validada com requisições independentes: uma reserva gravada e HTTP 409 na concorrente.",
+        "Validados cancelamento, histórico de colaborador desativado e guardas que impedem invalidar reservas futuras ou desativar recursos com reservas abertas.",
+        "Migração e API aplicadas e conferidas no Compose local.",
+        "Aprovação humana de RES-201 registrada.",
+        "Suíte de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        "backend/app/main.py",
+        "backend/app/reservations/__init__.py",
+        "backend/app/reservations/models.py",
+        "backend/app/reservations/policy.py",
+        "backend/app/reservations/routes.py",
+        "backend/app/reservations/service.py",
+        "backend/app/resources/routes.py",
+        "backend/app/resources/service.py",
+        "backend/migrations/versions/0006_reservations.py",
+        "backend/tests/test_identity.py",
+        "README.md",
+        "backend/tests/test_reservations.py",
+        "frontend/e2e/navigation.spec.ts",
+        "frontend/src/features/resources/resources-page.tsx"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T12:03:14-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make test-e2e"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make test-e2e (primeira execução)",
+          "output": "Migração executada, e 30 testes passaram em PostgreSQL. Um teste encontrou diferentes serializações do mesmo instante na criação e na listagem.",
+          "result": "failed",
+          "date": "2026-12-09T05:36:13.156622+00:00",
+          "error_summary": "As respostas de criação, listagem, cancelamento e disponibilidade agora serializam instantes em UTC."
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 30 integrações executadas no PostgreSQL pelo make test-e2e.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes Vitest passaram.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "32 testes backend com PostgreSQL e 12 jornadas Playwright passaram. Verificadas a reversão e reaplicação, concorrência de reservas, serialização com edição ou desativação, autoria, histórico por colaborador e limites de horário.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make dev && make migrate; smoke PostgreSQL e HTTP local",
+          "output": "Usuário reservaflow tinha CREATE, instalou btree_gist e aplicou a migration 0006. A restrição GiST [início,fim) estava validada. Master consultou histórico com HTTP 200 e o OpenAPI expôs disponibilidade, criação e cancelamento.",
+          "result": "passed",
+          "date": "2026-12-09T05:38:57.061908+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 2: lint, formatação, tipos, 8 testes na suíte base, 7 Vitest, 33 testes com PostgreSQL, 12 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:03:14-03:00",
+          "error_summary": ""
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "decisao": "RES-201 aprovada explicitamente pelo desenvolvedor.",
+          "referencia": "Confirmação referente ao commit 2d7f62f.",
+          "data": "2026-12-09T11:56:31.890194+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ADM-205",
+    "title": "Interface de reservas administrativas",
+    "description": "Interface de reservas administrativas. Depende de RES-201.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "RES-201"
+    ],
+    "skills": [
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Master/admin escolhem colaborador ativo, consultam reservas por colaborador, criam no horário disponível e cancelam quando permitido.",
+      "Ao receber 409, a interface informa o conflito, atualiza a disponibilidade e permite escolher outro horário."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 2.",
+      "completed_steps": [
+        "Histórico por colaborador, agendamento com horários e cancelamento disponíveis no menu.",
+        "Tratamento de HTTP 409 limpa o horário escolhido, atualiza disponibilidade e preserva os demais campos.",
+        "Fluxo de conflito, criação e cancelamento verificado em navegador com PostgreSQL real.",
+        "Opções do seletor e páginas da gestão usam caches distintos e são atualizadas após alteração de colaborador.",
+        "Master local abriu Reservas pelo menu e acessou o formulário de agendamento.",
+        "Suíte de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        "README.md",
+        "frontend/e2e/navigation.spec.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/src/features/reservations/admin-reservations-page.tsx",
+        "frontend/src/features/reservations/booking-form.tsx",
+        "frontend/src/features/reservations/reservation-data.ts",
+        "frontend/src/features/reservations/reservation-status.tsx",
+        "frontend/src/features/user-management/managed-users-page.tsx"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T12:03:14-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-frontend",
+        "make test-frontend",
+        "make test-e2e"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make test-e2e (primeira execução)",
+          "output": "32 testes de backend e 11 jornadas passaram. A jornada nova aguardou um colaborador criado por API depois da consulta do seletor.",
+          "result": "failed",
+          "date": "2026-12-09T12:02:07.663045+00:00",
+          "error_summary": "A fixture do colaborador agora é preparada antes da primeira navegação para Reservas."
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T12:04:12.850850+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T12:04:12.850850+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T12:04:12.850850+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes Vitest passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:04:12.850850+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:04:12.850850+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "32 testes backend com PostgreSQL e 12 jornadas de navegador passaram. Validado conflito HTTP 409 real com busca atualizada, seleção de outro horário, consulta e cancelamento.",
+          "result": "passed",
+          "date": "2026-12-09T12:04:12.850850+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate (primeira integração das telas)",
+          "output": "33 testes em PostgreSQL passaram. A nova regressão detectou falha na atualização de um colaborador quando a lista de opções de reserva já estava em cache.",
+          "result": "failed",
+          "date": "2026-12-09T12:08:38.377854+00:00",
+          "error_summary": "A lista de opções agora tem chave própria e é invalidada após escrever colaboradores, sem passar pela atualização das páginas de gestão."
+        },
+        {
+          "command": "make validate",
+          "output": "Lint, formatação, tipos e builds passaram. 8 testes de backend na suíte base, 7 Vitest, 33 testes com PostgreSQL e 12 jornadas Playwright passaram.",
+          "result": "passed",
+          "date": "2026-12-09T09:14:41-03:00",
+          "error_summary": ""
+        },
+        {
+          "command": "docker compose up --no-build --wait; make migrate; verificação local com Playwright",
+          "output": "Master local abriu Reservas pelo menu e acessou o formulário de agendamento.",
+          "result": "passed",
+          "date": "2026-12-09T09:14:41-03:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 2: lint, formatação, tipos, 8 testes na suíte base, 7 Vitest, 33 testes com PostgreSQL, 12 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:03:14-03:00",
+          "error_summary": ""
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "decisao": "Aprovada na revisão final da Sprint 2 pelo desenvolvedor.",
+          "referencia": "Aprovado a sprint 2, pode seguir com a finalizaÇão da sprint respeitando o planejamento aprovado, as depêndencias, as prioridades, os critêrios de aceitação e o fluxo de revisão e aprovação humana, baseado nos documentos AGENTS.md e PROMPT.md",
+          "commit": "f3045a1",
+          "data": "2026-12-09T12:01:37-03:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "USR-201",
+    "title": "Perfil compartilhado entre master, admin e colaborador",
+    "description": "Perfil compartilhado entre master, admin e colaborador. Depende de AUTH-104.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "AUTH-104"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Cada pessoa edita o próprio nome, sobrenome, e-mail e senha sem alterar role.",
+      "Alterar e-mail ou senha exige a senha atual.",
+      "Formulário e operações reaproveitados na Sprint 3."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 2.",
+      "completed_steps": [
+        "Criação de PUT /api/users/me vinculado à sessão, com confirmação da senha atual para mudanças de credenciais.",
+        "Integração do formulário em Minha conta e atualização do usuário em memória.",
+        "Adição de testes para os três papéis, persistência, senha atual e jornada de navegador.",
+        "Validado o perfil dos três papéis e a invalidação de links de recuperação anteriores quando e-mail ou senha são alterados.",
+        "Aprovação humana registrada conforme mensagem do desenvolvedor.",
+        "Conta master provisionada no Compose local para testes manuais. A reexecução preservou a conta existente.",
+        "Feedback de navegação atendido. Menu por papel e atalhos da área administrativa revalidados no navegador, inclusive na instância local com a conta master provisionada.",
+        "Registrada a nova aprovação humana após a correção de navegação.",
+        "Suíte de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        "README.md",
+        "backend/app/main.py",
+        "backend/app/users/profile.py",
+        "backend/app/users/routes.py",
+        "backend/app/users/schemas.py",
+        "backend/tests/test_auth.py",
+        "frontend/e2e/profile.spec.ts",
+        "frontend/src/features/account/account-page.tsx",
+        "frontend/src/features/account/profile-form.tsx",
+        "frontend/src/components/layout/app-shell.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/e2e/navigation.spec.ts",
+        "frontend/e2e/auth.spec.ts"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T12:03:14-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T00:37:15.992708+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript concluíram sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T00:37:15.992708+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:37:15.992708+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 passaram. 16 testes de integração executados separadamente no ambiente PostgreSQL.",
+          "result": "passed",
+          "date": "2026-12-09T00:37:15.992708+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T00:37:15.992708+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes Vitest passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:37:15.992708+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T00:37:15.992708+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "18 testes backend com PostgreSQL e 10 jornadas Playwright passaram. Perfil validado pelo navegador a 390, 768 e 1440 px.",
+          "result": "passed",
+          "date": "2026-12-09T00:37:15.992708+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "Playwright em 127.0.0.1:5173, cenário a 1440 px antes da correção",
+          "output": "O master autenticou, mas o teste falhou porque Área administrativa estava ausente da Navegação principal.",
+          "result": "failed",
+          "date": "2026-12-09T01:06:08.325558+00:00",
+          "error_summary": "A barra lateral mostrava somente Início. Os destinos de gestão estavam nos links internos da área administrativa."
+        },
+        {
+          "command": "make test-e2e (primeira execução após a correção)",
+          "output": "Os cenários novos de menu passaram. Logins adicionais consumiram o limite compartilhado do ambiente E2E e afetaram cenários de autenticação.",
+          "result": "failed",
+          "date": "2026-12-09T01:07:52.029740+00:00",
+          "error_summary": "A cobertura do menu em desktop e celular foi integrada ao cenário existente de autenticação do master e reutiliza uma sessão. O limite permaneceu configurado como antes."
+        },
+        {
+          "command": "Playwright navigation.spec.ts em 127.0.0.1:5173",
+          "output": "Validação com master existente passou. A sessão percorreu todos os links e conferiu o conteúdo a 1440 e 390 px.",
+          "result": "passed",
+          "date": "2026-12-09T01:07:52.029740+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. 19 integrações executadas separadamente com PostgreSQL.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint sem problemas.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make test-e2e",
+          "output": "21 testes backend com PostgreSQL e 12 testes Playwright passaram, incluindo login, recuperação, restrições por papel e navegação por menu em desktop e celular.",
+          "result": "passed",
+          "date": "2026-12-09T01:08:48.206288+00:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 2: lint, formatação, tipos, 8 testes na suíte base, 7 Vitest, 33 testes com PostgreSQL, 12 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:03:14-03:00",
+          "error_summary": ""
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "decisao": "Aprovação explícita do desenvolvedor nesta revisão.",
+          "ressalva": "O desenvolvedor vai testar após o provisionamento da conta master. Eventuais problemas encontrados poderão reabrir a task.",
+          "solicitacao": "Antecipar e executar uma seed da conta master no ambiente local para os testes.",
+          "data": "2026-12-09T00:47:13.316660+00:00"
+        },
+        {
+          "pedido": "Master só vê Início na barra lateral após entrar; a área administrativa não oferece um caminho claro. Corrigir o menu e validar no navegador o conteúdo das páginas acessadas.",
+          "reproducao": "No Compose local, Chromium mostrou somente Início no menu pós-login. As três telas estavam acessíveis por links dentro da página de área administrativa.",
+          "data": "2026-12-09T01:03:55.882930+00:00"
+        },
+        {
+          "decisao": "Aprovada a revisão atual após a correção do menu.",
+          "referencia": "Confirmação explícita do desenvolvedor para as quatro tarefas validadas no commit 94c8806.",
+          "data": "2026-12-09T01:17:10.097998+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "DASH-201",
+    "title": "Dashboard administrativo",
+    "description": "Dashboard administrativo. Depende de RES-201.",
+    "status": "finished",
+    "priority": "medium",
+    "dependencies": [
+      "RES-201"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "supabase-postgres-best-practices",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Os quatro indicadores calculados por consultas são recursos ativos, reservas de hoje não canceladas, próximas reservas não canceladas e colaboradores ativos.",
+      "Gráfico de barras conta reservas por dia nos últimos 7 dias, excluindo canceladas.",
+      "Lista de próximas reservas contém recurso, colaborador, período e status.",
+      "Validar contagens, fuso e dados retornados usando registros conhecidos.",
+      "Usar a data de início no fuso America/Bahia para contagens diárias. O gráfico inclui hoje e os seis dias anteriores, inclusive dias com zero. Próximas reservas começam depois do instante atual."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 2.",
+      "completed_steps": [
+        "API de indicadores, totais por dia e lista de próximas reservas protegida para master/admin.",
+        "Contagens classificadas por início em America/Bahia. Série de sete dias completa e exclusão de canceladas.",
+        "Cards, gráfico responsivo e lista integrados à área administrativa. Cache do dashboard revalidado após mutações relacionadas.",
+        "Incluídos testes de fronteiras de fuso e da tela com reservas reais.",
+        "O teste Playwright verificou os indicadores, a lista de próximas reservas e o ajuste da largura do gráfico.",
+        "Master local conferiu os quatro indicadores com a API e o gráfico em três larguras.",
+        "Suíte de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        "README.md",
+        "backend/app/dashboard/__init__.py",
+        "backend/app/dashboard/routes.py",
+        "backend/app/dashboard/schemas.py",
+        "backend/app/dashboard/service.py",
+        "backend/app/main.py",
+        "backend/migrations/versions/0007_dashboard_period_index.py",
+        "backend/tests/test_dashboard.py",
+        "frontend/e2e/navigation.spec.ts",
+        "frontend/package.json",
+        "frontend/package-lock.json",
+        "frontend/src/features/account/account-page.tsx",
+        "frontend/src/features/dashboard/dashboard-overview.tsx",
+        "frontend/src/features/dashboard/reservation-chart.tsx",
+        "frontend/src/features/resources/resources-page.tsx",
+        "frontend/src/features/user-management/managed-users-page.tsx",
+        "frontend/src/features/reservations/reservation-data.ts",
+        "frontend/src/features/reservations/admin-reservations-page.tsx"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T12:03:14-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make validate (primeira integração das telas)",
+          "output": "33 testes em PostgreSQL passaram. A nova regressão detectou falha na atualização de um colaborador quando a lista de opções de reserva já estava em cache.",
+          "result": "failed",
+          "date": "2026-12-09T12:08:38.377854+00:00",
+          "error_summary": "A lista de opções agora tem chave própria e é invalidada após escrever colaboradores, sem passar pela atualização das páginas de gestão."
+        },
+        {
+          "command": "make validate (segunda integração das telas)",
+          "output": "33 testes PostgreSQL passaram e a alteração de colaborador funcionou. A regressão detectou overflow do gráfico ao reduzir a largura de desktop para celular.",
+          "result": "failed",
+          "date": "2026-12-09T12:10:58.846898+00:00",
+          "error_summary": "O gráfico agora fica contido na área do card durante o redimensionamento. O teste verifica também que sua largura é recalculada."
+        },
+        {
+          "command": "make validate",
+          "output": "Lint, formatação, tipos e builds passaram. 8 testes de backend na suíte base, 7 Vitest, 33 testes com PostgreSQL e 12 jornadas Playwright passaram.",
+          "result": "passed",
+          "date": "2026-12-09T09:14:41-03:00",
+          "error_summary": ""
+        },
+        {
+          "command": "docker compose up --no-build --wait; make migrate; verificação local com Playwright",
+          "output": "Master local conferiu os quatro indicadores com a API e o gráfico em três larguras.",
+          "result": "passed",
+          "date": "2026-12-09T09:14:41-03:00",
+          "error_summary": ""
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 2: lint, formatação, tipos, 8 testes na suíte base, 7 Vitest, 33 testes com PostgreSQL, 12 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T12:03:14-03:00",
+          "error_summary": ""
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "decisao": "Aprovada na revisão final da Sprint 2 pelo desenvolvedor.",
+          "referencia": "Aprovado a sprint 2, pode seguir com a finalizaÇão da sprint respeitando o planejamento aprovado, as depêndencias, as prioridades, os critêrios de aceitação e o fluxo de revisão e aprovação humana, baseado nos documentos AGENTS.md e PROMPT.md",
+          "commit": "f3045a1",
+          "data": "2026-12-09T12:01:37-03:00"
+        }
+      ]
+    }
+  }
+]

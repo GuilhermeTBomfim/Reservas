@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme static {
+  --font-sans: Inter, system-ui, sans-serif;
+  --color-background: #f1f5f9;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-surface-muted: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-input: #cbd5e1;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #eef2ff;
+  --color-accent-foreground: #3730a3;
+  --color-muted-foreground: #475569;
+  --color-subtle: #64748b;
+  --color-sidebar: #111827;
+  --color-sidebar-hover: #1e293b;
+  --color-sidebar-text: #cbd5e1;
+  --color-success: #166534;
+  --color-success-soft: #dcfce7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-warning: #92400e;
+  --color-warning-soft: #fef3c7;
+  --color-info: #1d4ed8;
+  --color-info-soft: #dbeafe;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+  }
+
+  h1 {
+    @apply text-[30px] leading-9 font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply text-lg leading-[27px] font-semibold;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-indigo-400;
+  }
+
+  main[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  input:not([type="checkbox"], [type="radio"], [type="file"]),
+  select,
+  textarea {
+    @apply rounded-[9px];
+  }
+
+  textarea {
+    @apply min-h-[90px];
+  }
+
+  :is(input, select, textarea):disabled {
+    @apply bg-background cursor-not-allowed;
+  }
+}
+
+@layer components {
+  .list-button {
+    @apply border-input bg-card hover:bg-accent inline-flex min-h-10 items-center justify-center gap-2 rounded-[9px] border px-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .primary-button {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover inline-flex min-h-10 items-center justify-center gap-2 rounded-[9px] px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .danger-button {
+    @apply bg-danger hover:bg-red-800 inline-flex min-h-10 items-center justify-center gap-2 rounded-[9px] px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .form-actions {
+    @apply border-border flex flex-wrap justify-end gap-2 border-t pt-3;
+  }
+
+  .page-card {
+    @apply bg-card border-border rounded-[14px] border shadow-[0_2px_5px_rgba(15,23,42,.03)];
+  }
+
+  .field-label {
+    @apply text-[13px] leading-[19px] font-semibold;
+  }
+}

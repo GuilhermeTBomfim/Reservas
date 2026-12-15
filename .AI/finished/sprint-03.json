@@ -1,0 +1,686 @@
+[
+  {
+    "id": "COL-301",
+    "title": "Catálogo e detalhe",
+    "description": "Catálogo e detalhe. Depende de ADM-204 e RES-201.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "ADM-204",
+      "RES-201"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Exibe recursos ativos, com filtros por nome, categoria e disponibilidade.",
+      "O filtro combina data, horário e duração ou indica a duração mínima usada como padrão.",
+      "Detalhe permite escolher dia, duração e slot, e apresenta indisponibilidade com estados acessíveis."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada com aprovação humana e validação completa da Sprint 3.",
+      "completed_steps": [
+        "Implementado catálogo paginado e restrito a recursos ativos, com filtros combináveis e política compartilhada de disponibilidade.",
+        "Adicionado detalhe com seleção de dia, duração e horário e estados acessíveis.",
+        "Executados typecheck, linters, checagem de formato e testes locais.",
+        "Incluída cobertura de leitura autenticada da imagem e ocultação após desativar o recurso; ajustada a jornada de autenticação para conferir o novo item de menu do colaborador.",
+        "Validado o catálogo com PostgreSQL real, inclusive paginação após aplicar disponibilidade, adjacência de intervalos, controle de acesso e imagens.",
+        "Validada a jornada em Chromium com filtros, seleção por teclado e checagem de largura em 390, 768 e 1440 px.",
+        "Registrada medição sanitizada parcial da execução em andamento.",
+        "Feedback do menu atendido. Imagens locais anteriores à Sprint 3 substituídas e o catálogo confirmado no bundle e na API servidos em 127.0.0.1:5173.",
+        "Menu do bundle servido pelo Compose confirmado em Chromium desktop e celular; autenticação real e navegação confirmadas em ambiente descartável.",
+        "Registrada a aprovação humana explícita da revisão atual.",
+        "Reproduzida a exigência de horário exato. Adicionada busca por qualquer vaga no dia com a política compartilhada e filtros antes da paginação.",
+        "Confirmados resultado por data sem hora, duração mínima, dia lotado, cancelamento que reabre a vaga e intervalo exato.",
+        "Conferida no navegador a busca por dia com o horário em branco no Compose local.",
+        "Consultada a janela e as reservas da Sala no banco local sem modificar dados ou acessar credenciais.",
+        "Confirmado contraste na busca: 09:00 retorna Sala e 21:00 não retorna. Campo independente do seletor nativo e entrada 09h normalizada para 09:00.",
+        "Adicionada regressão PostgreSQL para o recurso semanal em 22/12/2026 e teste de navegador para entrada e reaplicação do horário.",
+        "Executado make validate com regressão do caso relatado.",
+        "Atualizado apenas o frontend do Compose. Confirmado no Chromium que 09h envia 09:00, exibe Sala com dados da consulta local e permite reaplicar o mesmo filtro.",
+        "Registradas métricas sanitizadas da investigação e correção.",
+        "Executada a validação de fechamento e arquivado o manifesto aprovado em .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/analyse/sprint-03.json",
+        ".AI/metrics/REPORT.md",
+        ".AI/metrics/token-usage.jsonl",
+        "README.md",
+        "backend/app/main.py",
+        "backend/app/reservations/service.py",
+        "backend/app/resources/catalog.py",
+        "backend/app/resources/catalog_routes.py",
+        "backend/app/resources/routes.py",
+        "backend/app/resources/service.py",
+        "backend/tests/test_reservations.py",
+        "backend/tests/test_resources.py",
+        "frontend/e2e/auth.spec.ts",
+        "frontend/e2e/catalog.spec.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/src/features/catalog/catalog-data.ts",
+        "frontend/src/features/catalog/catalog-detail.tsx",
+        "frontend/src/features/catalog/catalog-page.tsx",
+        "frontend/src/features/resources/resource-image.tsx",
+        "scripts/test_stack.sh"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T14:06:54-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy: 62 arquivos sem erros. TypeScript: tsc --noEmit aprovado.",
+          "date": "2026-12-09T12:12:26-03:00",
+          "result": "passed",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff aprovado.",
+          "date": "2026-12-09T12:12:26-03:00",
+          "result": "passed",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint aprovado.",
+          "date": "2026-12-09T12:12:26-03:00",
+          "result": "passed",
+          "error_summary": null
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram e 32 foram pulados no modo sem PostgreSQL.",
+          "date": "2026-12-09T12:12:26-03:00",
+          "result": "passed",
+          "error_summary": null
+        },
+        {
+          "command": "make test-frontend",
+          "output": "O Vitest não iniciou os workers com o Node 18 padrão do host.",
+          "date": "2026-12-09T12:12:26-03:00",
+          "result": "failed",
+          "error_summary": "ERR_REQUIRE_ESM em dependência do jsdom."
+        },
+        {
+          "command": "make test-frontend",
+          "output": "Com o Node 22.22.0 do projeto, 7 testes em 3 arquivos passaram.",
+          "date": "2026-12-09T12:12:26-03:00",
+          "result": "passed",
+          "error_summary": null
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier aprovados.",
+          "date": "2026-12-09T12:12:26-03:00",
+          "result": "passed",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "34 testes integrados de backend passaram. O Playwright não iniciou com o Node 18 padrão do host.",
+          "result": "failed",
+          "date": "2026-12-09T12:15:17-03:00",
+          "error_summary": "Playwright requer Node 20 ou superior."
+        },
+        {
+          "command": "make test-e2e",
+          "output": "Com Node 22.22.0, 34 testes integrados de backend e 9 jornadas Playwright passaram; 4 jornadas falharam.",
+          "result": "failed",
+          "date": "2026-12-09T12:15:17-03:00",
+          "error_summary": "Expectativa antiga de navegação, rótulo de categoria incluindo as opções e duas jornadas afetadas pelo limite compartilhado de login da stack de testes."
+        },
+        {
+          "command": "make typecheck lint-backend lint-frontend format-check test-backend test-frontend",
+          "output": "Revalidação em Node 22.22.0: checagem de tipos, linters e formato passaram. Pytest local com 8 aprovados e 32 casos dependentes do ambiente; Vitest com 7 aprovados.",
+          "result": "passed",
+          "date": "2026-12-09T12:17:06-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "Ambiente Docker descartável com PostgreSQL e Mailpit, usando Node 22.22.0. 34 testes de backend e 13 jornadas Playwright aprovados, incluindo as regressões de login, recuperação e perfil.",
+          "result": "passed",
+          "date": "2026-12-09T12:17:06-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T12:17:06-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "docker compose up -d --build --wait frontend backend scheduler",
+          "output": "Serviços locais saudáveis. Bundle servido inclui Catálogo de recursos e /app/recursos; OpenAPI servido inclui /api/catalog/resources.",
+          "result": "passed",
+          "date": "2026-12-09T12:30:35-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "docker compose up -d --build --wait frontend backend scheduler",
+          "output": "Serviços locais saudáveis e banco existente preservado. OpenAPI inclui catálogo e operações próprias; Chromium confirmou o menu em desktop e celular com sessão simulada. Fluxo com autenticação real validado pela suíte isolada.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:33-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make typecheck lint-backend lint-frontend",
+          "output": "Mypy, TypeScript, Ruff e ESLint aprovados.",
+          "result": "passed",
+          "date": "2026-12-09T13:00:18-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-backend test-frontend",
+          "output": "8 testes locais de backend e 7 testes frontend passaram. Os 35 casos condicionais foram executados no Compose descartável.",
+          "result": "passed",
+          "date": "2026-12-09T13:00:18-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "37 testes de backend com PostgreSQL e 13 jornadas Playwright passaram, incluindo busca por dia com horário em branco.",
+          "result": "passed",
+          "date": "2026-12-09T13:00:18-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T13:00:18-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "docker compose up -d --no-build --wait frontend backend scheduler",
+          "output": "Ambiente local atualizado com as imagens validadas. Revisão do catálogo em 320 e 1440 px e painel em 768 px com interface servida localmente e dados simulados. Validação funcional com autenticação real feita no Compose descartável.",
+          "result": "passed",
+          "date": "2026-12-09T13:05:16-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Tipagem, lint, formato, schema e build passaram. 39 testes com PostgreSQL, 13 jornadas Chromium e 7 testes Vitest passaram.",
+          "result": "passed",
+          "date": "2026-12-09T13:58:27-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "docker compose up -d --no-build --no-deps --wait frontend",
+          "output": "Frontend local saudável. Consulta somente leitura do banco local confirmou Sala em 22/12/2026 às 09:00. Chromium em pt-BR e en-US confirmou o resultado com sessão simulada e respostas da consulta real.",
+          "result": "passed",
+          "date": "2026-12-09T13:58:27-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas após retornar o manifesto a analyse.",
+          "result": "passed",
+          "date": "2026-12-09T13:58:27-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 3 aprovado. Lint, tipos, formatação, 8 testes locais de backend, 7 Vitest, 39 testes com PostgreSQL, 13 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T14:06:54-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        "O catálogo não aparece no menu do colaborador. Corrigir e prosseguir para COL-302 antes da validação humana das tasks já feitas na Sprint 3.",
+        {
+          "decisao": "Aprovação explícita do desenvolvedor para COL-301 e COL-302.",
+          "data": "2026-12-09T12:42:24-03:00"
+        },
+        {
+          "relato": "Quando pesquiso por disponibilidade do recurso, na data pesquisada não encontra o recurso sendo que existe disponibilidade.",
+          "data": "2026-12-09T12:57:07-03:00"
+        },
+        {
+          "relato": "O problema persiste para Sala ao filtrar 22/12 com início 09h, apesar da janela cadastrada.",
+          "data": "2026-12-09T13:54:46-03:00"
+        },
+        {
+          "decisao": "Aprovação da correção do catálogo na revisão final da Sprint 3 pelo desenvolvedor.",
+          "referencia": "O desenvolvedor aprovou a Sprint 3 e autorizou o fechamento e o merge com a main.",
+          "commit": "a17875b",
+          "data": "2026-12-09T14:06:54-03:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "COL-302",
+    "title": "Criação própria, minha lista, reagendamento e cancelamento",
+    "description": "Criação própria, minha lista, reagendamento e cancelamento. Depende de COL-301 e RES-201.",
+    "status": "finished",
+    "priority": "critical",
+    "dependencies": [
+      "COL-301",
+      "RES-201"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "supabase-postgres-best-practices",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Usuário autenticado cria para si com finalidade obrigatória, consulta suas reservas e altera ou cancela as futuras.",
+      "API verifica propriedade e rejeita ID de terceiro.",
+      "Reagendamento preserva o ID, valida política e intervalo e mantém a reserva original intacta em caso de conflito.",
+      "Agenda, lista e detalhe refletem a mutação ou o 409."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada com aprovação humana e validação completa da Sprint 3.",
+      "completed_steps": [
+        "Criação e leituras limitadas ao colaborador da sessão, com rejeição de reserva de terceiros.",
+        "Reagendamento no mesmo recurso, com bloqueio transacional e preservação do período anterior em conflito.",
+        "Interface com finalidade obrigatória, histórico, detalhe, ações de reservas futuras e atualização de consultas em mutações ou HTTP 409.",
+        "Validados em PostgreSQL a propriedade, o rollback de conflitos e os estados de cancelamento; em Chromium, a criação, os HTTP 409, o reagendamento e o histórico após cancelar.",
+        "Atualizado o Compose local e conferidos os menus e endpoints servidos.",
+        "Registradas as métricas sanitizadas das execuções.",
+        "Registrada a aprovação humana explícita da revisão atual.",
+        "Executada a validação de fechamento e arquivado o manifesto aprovado em .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/in_progress/sprint-03.json",
+        ".AI/metrics/REPORT.md",
+        ".AI/metrics/token-usage.jsonl",
+        "README.md",
+        "backend/app/main.py",
+        "backend/app/reservations/collaborator_routes.py",
+        "backend/app/reservations/routes.py",
+        "backend/app/reservations/service.py",
+        "backend/tests/test_reservations.py",
+        "frontend/e2e/auth.spec.ts",
+        "frontend/e2e/catalog.spec.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/src/features/catalog/catalog-detail.tsx",
+        "frontend/src/features/reservations/collaborator-booking-form.tsx",
+        "frontend/src/features/reservations/own-reservation-data.ts",
+        "frontend/src/features/reservations/own-reservations-page.tsx",
+        "frontend/src/features/reservations/reservation-data.ts"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T14:06:54-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend",
+        "make test-e2e"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy sem erros em 63 arquivos e TypeScript aprovado.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:08-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff aprovado.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:08-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint aprovado.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:08-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier aprovados.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:08-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram no modo local; 33 requerem a stack isolada.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:08-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram em Node 22.22.0.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:08-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "35 testes de backend passaram com PostgreSQL e 13 jornadas Playwright passaram no Compose descartável.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:08-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "docker compose up -d --build --wait frontend backend scheduler",
+          "output": "Serviços locais saudáveis e banco existente preservado. OpenAPI inclui catálogo e operações próprias; Chromium confirmou o menu em desktop e celular com sessão simulada. Fluxo com autenticação real validado pela suíte isolada.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:33-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T12:36:33-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 3 aprovado. Lint, tipos, formatação, 8 testes locais de backend, 7 Vitest, 39 testes com PostgreSQL, 13 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T14:06:54-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "decisao": "Aprovação explícita do desenvolvedor para COL-301 e COL-302.",
+          "data": "2026-12-09T12:42:24-03:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "COL-303",
+    "title": "Dashboard do colaborador e acesso ao perfil",
+    "description": "Dashboard do colaborador e acesso ao perfil. Depende de COL-302 e USR-201.",
+    "status": "finished",
+    "priority": "medium",
+    "dependencies": [
+      "COL-302",
+      "USR-201"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Mostra contagens reais de próximas, concluídas e canceladas, lista da próxima/últimas reservas e ação reservar, limitadas ao usuário autenticado.",
+      "Reutiliza o perfil comum.",
+      "Gráfico mensal é opcional na especificação e fica fora da entrega prevista."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada com aprovação humana e validação completa da Sprint 3.",
+      "completed_steps": [
+        "Implementada consulta de indicadores e reservas próprias no snapshot do PostgreSQL.",
+        "Adicionado Meu painel à navegação do colaborador, com ação Reservar e acesso ao formulário comum em Minha conta.",
+        "Verificadas contagens reais, separação por titular, limites de horário, estados sem reservas, acesso ao perfil e atualização dos indicadores após mutação.",
+        "Testada a jornada do colaborador com autenticação real e sem overflow em celular, tablet e desktop no Compose descartável.",
+        "Atualizado o Compose local preservando o banco; confirmados API autenticada e painel servido em Chromium com sessão e dados simulados.",
+        "Registradas as métricas sanitizadas.",
+        "Registrada a aprovação humana explícita da revisão atual.",
+        "Executada a validação de fechamento e arquivado o manifesto aprovado em .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/in_progress/sprint-03.json",
+        ".AI/metrics/REPORT.md",
+        ".AI/metrics/token-usage.jsonl",
+        "README.md",
+        "backend/app/dashboard/routes.py",
+        "backend/app/dashboard/schemas.py",
+        "backend/app/dashboard/service.py",
+        "backend/app/main.py",
+        "backend/tests/test_dashboard.py",
+        "frontend/e2e/auth.spec.ts",
+        "frontend/e2e/catalog.spec.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/src/features/dashboard/collaborator-dashboard.tsx"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T14:06:54-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy sem erros em 63 arquivos e TypeScript aprovado.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff aprovado.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint aprovado.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff e Prettier aprovados.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 aprovados no modo local; 34 casos executados na suíte isolada.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes em 3 arquivos passaram com Node 22.22.0.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "36 testes de backend passaram com PostgreSQL e 13 jornadas Playwright passaram no Compose descartável.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "docker compose up -d --build --wait frontend backend scheduler",
+          "output": "Serviços saudáveis. API do painel responde 401 sem sessão e o bundle foi conferido em Chromium com dados e sessão simulados.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas.",
+          "result": "passed",
+          "date": "2026-12-09T12:47:03-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 3 aprovado. Lint, tipos, formatação, 8 testes locais de backend, 7 Vitest, 39 testes com PostgreSQL, 13 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T14:06:54-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "decisao": "Aprovação explícita de COL-303 (painel do colaborador), confirmada pelo desenvolvedor após esclarecimento da referência inicial a COL-304.",
+          "data": "2026-12-09T12:57:07-03:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "COL-304",
+    "title": "E2E, regressão, revisão visual e documentação",
+    "description": "E2E, regressão, revisão visual e documentação. Depende de COL-303 e ADM-205.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "COL-303",
+      "ADM-205"
+    ],
+    "skills": [
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Playwright cobre login, cadastro administrativo de recurso, reserva, conflito e cancelamento com dados isolados.",
+      "Testar reagendamento com rollback, acesso a registros de terceiros, rotas diretas e concorrência no banco.",
+      "Verificar login, cadastro, recuperação, dashboards, listas, formulários, catálogo, seleção de horário e perfil em celular/tablet/desktop, com navegação por teclado e validação de overflow.",
+      "Documentar execução e checklist visual."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada com aprovação humana e validação completa da Sprint 3.",
+      "completed_steps": [
+        "Ampliada a cobertura Playwright de autenticação, rotas diretas, confinamento horizontal e teclado.",
+        "Adicionado teste concorrente de reagendamento, com inspeção dos dois registros persistidos.",
+        "Documentado o checklist de revisão responsiva e funcional.",
+        "Executado make validate completo, incluindo build, PostgreSQL real e Chromium.",
+        "Verificados login, cadastro, recuperação, navegação e formulários, dashboards, catálogo e reservas entre celular, tablet e desktop.",
+        "Inspecionadas capturas do Compose local com dados simulados e registradas métricas sanitizadas.",
+        "Registrada aprovação humana de COL-304.",
+        "Executada a validação de fechamento e arquivado o manifesto aprovado em .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/analyse/sprint-03.json",
+        ".AI/metrics/REPORT.md",
+        ".AI/metrics/token-usage.jsonl",
+        "README.md",
+        "backend/tests/test_reservations.py",
+        "frontend/e2e/auth.spec.ts",
+        "frontend/e2e/catalog.spec.ts",
+        "frontend/e2e/navigation.spec.ts",
+        "frontend/e2e/profile.spec.ts",
+        "frontend/e2e/responsive.ts"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T14:06:54-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend",
+        "make lint-frontend",
+        "make test-frontend",
+        "make test-e2e"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make validate",
+          "output": "Primeira execução interrompida na checagem de tipos.",
+          "result": "failed",
+          "date": "2026-12-09T13:02:19-03:00",
+          "error_summary": "Tipagem do status no teste concorrente corrigida para retorno explícito de int."
+        },
+        {
+          "command": "make validate",
+          "output": "Schema da sprint, lint, tipagem, formatação, testes locais e build aprovados. No Compose descartável passaram 38 testes de backend com PostgreSQL e 13 jornadas Playwright. Vitest: 7 testes aprovados.",
+          "result": "passed",
+          "date": "2026-12-09T13:05:16-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "docker compose up -d --no-build --wait frontend backend scheduler",
+          "output": "Ambiente local atualizado com as imagens validadas. Revisão do catálogo em 320 e 1440 px e painel em 768 px com interface servida localmente e dados simulados. Validação funcional com autenticação real feita no Compose descartável.",
+          "result": "passed",
+          "date": "2026-12-09T13:05:16-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate-sprints",
+          "output": "5 sprints e 20 tasks válidas após mover o manifesto para analyse.",
+          "result": "passed",
+          "date": "2026-12-09T13:05:16-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Fechamento da Sprint 3 aprovado. Lint, tipos, formatação, 8 testes locais de backend, 7 Vitest, 39 testes com PostgreSQL, 13 jornadas Chromium e builds Vite e Docker passaram.",
+          "result": "passed",
+          "date": "2026-12-09T14:06:54-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "decisao": "Aprovação explícita do desenvolvedor para COL-304.",
+          "data": "2026-12-09T13:54:46-03:00"
+        }
+      ]
+    }
+  }
+]

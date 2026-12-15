@@ -1,0 +1,704 @@
+[
+  {
+    "id": "AUTH-101",
+    "title": "Base modular, migrations de identidade e bootstrap de master",
+    "description": "Base modular, migrations de identidade e bootstrap de master. Depende da Sprint 0 aprovada.",
+    "status": "finished",
+    "priority": "critical",
+    "dependencies": [],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "supabase-postgres-best-practices",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Banco novo migra.",
+      "E-mail normalizado é único inclusive para inativos.",
+      "Master único e ativo, provisionado via configuração segura, sem credenciais publicadas.",
+      "Reexecutar bootstrap preserva a conta existente e acusa configuração conflitante."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 1.",
+      "completed_steps": [
+        "Base da Sprint 0, critérios de aceitação, Skills e revisão pendente conferidos.",
+        "Criadas as tabelas de identidade, sessão e recuperação via Alembic, com unicidade de e-mail normalizado e proteção do master.",
+        "Implementado provisionamento dedicado com configuração de ambiente, Argon2id e inserção concorrente idempotente, preservando a conta para o mesmo e-mail.",
+        "Validadas migração, reversão, reaplicação, conflito com conta inativa e restrições do master em PostgreSQL real.",
+        "Aprovação humana explícita recebida na conversa em 2026-12-08 para a revisão validada.",
+        "Aprovação formal da tarefa e da revisão final da Sprint 1 recebida do desenvolvedor em 2026-12-08.",
+        "Suíte completa de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/finished/sprint-01.json",
+        "Makefile",
+        "README.md",
+        "backend/app/auth/__init__.py",
+        "backend/app/auth/bootstrap.py",
+        "backend/app/auth/passwords.py",
+        "backend/app/database.py",
+        "backend/app/users/__init__.py",
+        "backend/app/users/identity.py",
+        "backend/app/users/models.py",
+        "backend/migrations/env.py",
+        "backend/migrations/versions/0001_identity.py",
+        "backend/pyproject.toml",
+        "backend/tests/test_identity.py",
+        "backend/uv.lock",
+        "docker-compose.test.yml",
+        "scripts/test_stack.sh"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-08T21:15:18-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy: 16 arquivos, sem erros. TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-08T16:05:28-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff: todas as verificações passaram.",
+          "result": "passed",
+          "date": "2026-12-08T16:05:28-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. Os 4 testes que exigem PostgreSQL executaram em make test-e2e.",
+          "result": "passed",
+          "date": "2026-12-08T16:05:28-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "PostgreSQL 17 em tmpfs: 6 testes passaram, incluindo os 4 de integração. Alembic, SMTP do Mailpit e 1 teste Playwright em Chromium passaram. Alembic emitiu aviso sobre path_separator.",
+          "result": "passed",
+          "date": "2026-12-08T16:05:28-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Suíte completa aprovada com 7 testes Vitest, 14 testes de backend no ambiente integrado, 8 testes Chromium e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-08T21:15:18-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": []
+    }
+  },
+  {
+    "id": "AUTH-102",
+    "title": "Cadastro, login, logout, refresh, sessão e RBAC",
+    "description": "Cadastro, login, logout, refresh, sessão e RBAC. Depende de AUTH-101.",
+    "status": "finished",
+    "priority": "critical",
+    "dependencies": [
+      "AUTH-101"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "supabase-postgres-best-practices",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Cadastro público cria somente collaborator.",
+      "Usuário ativo entra.",
+      "Credenciais inválidas retornam 401.",
+      "Senhas usam Argon2id, com mínimo de 8 no cadastro e reset.",
+      "JWT HS256 expira em 2 h e permanece em memória no cliente.",
+      "Refresh opaco tem validade de 7 dias, hash no banco e cookie HttpOnly/SameSite/Secure em produção.",
+      "A rotação preserva a sessão e o logout a revoga.",
+      "API verifica sessão, estado ativo e role.",
+      "Aplicar limitação de tentativas no login e validar origem nas rotas com cookies de sessão.",
+      "Configurar limites para tentativas de login e recuperação. Confirmar valores dos limites e a topologia de publicação antes de fechar a task.",
+      "Aplicar SameSite=Lax para frontend e API no mesmo site, e allowlist de origens em operações com cookies de sessão.",
+      "Rejeitar com HTTP 401 a renovação que perdeu a corrida, preservando a sessão vencedora."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 1.",
+      "completed_steps": [
+        "Aprovação humana, critérios, prioridades, dependências, Skills e contratos de autenticação conferidos.",
+        "Confirmados pelo desenvolvedor: frontend e API no mesmo domínio sob /api, 10 tentativas de login por 15 minutos e 5 pedidos de recuperação por hora, com limites independentes por IP e e-mail.",
+        "Implementados cadastro público, validação de sessão e perfis, emissão HS256, origem permitida, cookies de refresh, rotação atômica, logout e contadores compartilhados no PostgreSQL.",
+        "Verificada a corrida de refresh com 200 e 401 e persistência da sessão vencedora; confirmadas revogação, inatividade, expiração, RBAC e limites.",
+        "Confirmado o encaminhamento /api pelo proxy do frontend e executadas as regressões de autenticação e do App Shell.",
+        "Aprovação explícita da AUTH-102 recebida na conversa em 2026-12-08.",
+        "Aprovação formal da tarefa e da revisão final da Sprint 1 recebida do desenvolvedor em 2026-12-08.",
+        "Suíte completa de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/finished/sprint-01.json",
+        ".env.example",
+        "README.md",
+        "backend/alembic.ini",
+        "backend/app/auth/config.py",
+        "backend/app/auth/dependencies.py",
+        "backend/app/auth/limits.py",
+        "backend/app/auth/models.py",
+        "backend/app/auth/routes.py",
+        "backend/app/auth/schemas.py",
+        "backend/app/auth/sessions.py",
+        "backend/app/auth/tokens.py",
+        "backend/app/main.py",
+        "backend/migrations/versions/0002_auth_attempts.py",
+        "backend/pyproject.toml",
+        "backend/tests/conftest.py",
+        "backend/tests/test_auth.py",
+        "backend/tests/test_identity.py",
+        "backend/uv.lock",
+        "docker-compose.yml",
+        "frontend/e2e/smoke.spec.ts",
+        "frontend/vite.config.ts"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-08T21:15:18-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy: 27 arquivos sem erros; TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-08T16:27:04-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff: todas as verificações passaram.",
+          "result": "passed",
+          "date": "2026-12-08T16:27:04-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram; os 9 que exigem PostgreSQL foram executados em make test-e2e. Houve aviso de depreciação do TestClient com HTTPX.",
+          "result": "passed",
+          "date": "2026-12-08T16:27:04-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint passou.",
+          "result": "passed",
+          "date": "2026-12-08T16:27:04-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff format e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-08T16:27:04-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-frontend",
+          "output": "4 testes Vitest passaram.",
+          "result": "passed",
+          "date": "2026-12-08T16:27:04-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "11 testes de backend passaram com PostgreSQL 17 descartável; 4 testes Playwright passaram, incluindo validação HTTP via proxy /api. Alembic e SMTP do Mailpit verificados no ambiente isolado.",
+          "result": "passed",
+          "date": "2026-12-08T16:27:04-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Suíte completa aprovada com 7 testes Vitest, 14 testes de backend no ambiente integrado, 8 testes Chromium e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-08T21:15:18-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": []
+    }
+  },
+  {
+    "id": "AUTH-103",
+    "title": "Recuperação e redefinição de senha",
+    "description": "Recuperação e redefinição de senha. Depende de AUTH-102.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "AUTH-102"
+    ],
+    "skills": [
+      "fastapi",
+      "project-architecture",
+      "supabase-postgres-best-practices",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Resposta genérica e limitação de tentativas na recuperação.",
+      "Token aleatório de uso único com expiração de 1 h e armazenamento por hash.",
+      "Consumo e redefinição atômicos, com revogação das sessões.",
+      "E-mails HTML e texto via Jinja2 e EmailSender com SMTP verificável no Mailpit."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 1.",
+      "completed_steps": [
+        "Dependências, critérios, revisão, limites aprovados e Skills conferidos.",
+        "Implementados o pedido genérico, o limite aprovado e a geração assíncrona de tokens de uma hora armazenados somente por hash.",
+        "Implementados consumo transacional, troca de senha com Argon2id, revogação de sessões e invalidação de outros links pendentes.",
+        "Adicionados templates Jinja2 HTML e texto, adaptador SMTP e testes de expiração, concorrência, rollback e entrega real no Mailpit.",
+        "Confirmadas resposta genérica, limitação aprovada, entrega SMTP de HTML e texto, consumo único em corrida, expiração exata, rollback e revogação de todas as sessões.",
+        "Registrado no README o fluxo pelo Swagger/Mailpit e o contrato do link /redefinir-senha com token no fragmento para a AUTH-104.",
+        "Aprovação explícita da AUTH-103 recebida na conversa em 2026-12-08.",
+        "Aprovação formal da tarefa e da revisão final da Sprint 1 recebida do desenvolvedor em 2026-12-08.",
+        "Suíte completa de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/finished/sprint-01.json",
+        "README.md",
+        "backend/app/auth/email.py",
+        "backend/app/auth/models.py",
+        "backend/app/auth/recovery.py",
+        "backend/app/auth/routes.py",
+        "backend/app/auth/schemas.py",
+        "backend/app/auth/templates/password_reset.html",
+        "backend/app/auth/templates/password_reset.txt",
+        "backend/pyproject.toml",
+        "backend/tests/test_recovery.py",
+        "backend/uv.lock",
+        "docker-compose.yml",
+        "scripts/test_stack.sh"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-08T21:15:18-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-backend",
+        "make test-backend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy: 30 arquivos sem erros. TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-08T16:36:38-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-backend",
+          "output": "Ruff passou.",
+          "result": "passed",
+          "date": "2026-12-08T16:36:38-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-backend",
+          "output": "8 testes passaram. Os 12 testes integrados foram executados no make test-e2e. Houve aviso de depreciação já conhecido do TestClient com HTTPX.",
+          "result": "passed",
+          "date": "2026-12-08T16:36:38-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff format e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-08T16:36:38-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "14 testes de backend e 4 testes Chromium passaram. PostgreSQL 17 descartável confirmou concorrência, expiração e rollback. SMTP real entregou HTML e texto ao Mailpit; a API pelo proxy aceitou a primeira redefinição e rejeitou a reutilização.",
+          "result": "passed",
+          "date": "2026-12-08T16:36:38-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Suíte completa aprovada com 7 testes Vitest, 14 testes de backend no ambiente integrado, 8 testes Chromium e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-08T21:15:18-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "pedido": "Investigar por que o link de recuperação não chegou à caixa do Gmail.",
+          "resultado": "A investigação confirmou dois pedidos aceitos e duas mensagens no Mailpit da stack local. A configuração de desenvolvimento usa o Mailpit para capturar os e-mails."
+        }
+      ]
+    }
+  },
+  {
+    "id": "UI-101",
+    "title": "App Shell, design system inicial e campos compartilhados",
+    "description": "App Shell, design system inicial e campos compartilhados. Depende da Sprint 0 aprovada.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [],
+    "skills": [
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Paleta do produto, sidebar responsiva, navegação acessível, breadcrumbs e estados de formulário reutilizáveis.",
+      "As primeiras telas funcionam por teclado e nas larguras de celular, tablet e desktop."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 1.",
+      "completed_steps": [
+        "Critérios, revisão, Skills e referências locais de menu, navegação e formulário conferidos.",
+        "Aplicados tokens de cor da especificação com App Shell, sidebar recolhível, menu modal, breadcrumbs e atalho para o conteúdo.",
+        "Implementado campo de formulário compartilhado com label, asterisco de obrigatoriedade, instrução, erro e estado desabilitado.",
+        "Preservado o diagnóstico da API e revisadas as capturas do Chromium em 320, 768 e 1440 px.",
+        "Testados navegação por teclado, ciclo e restauração de foco, Escape, menu recolhível e ausência de overflow nas larguras menores.",
+        "Aprovação humana explícita recebida na conversa em 2026-12-08 para a revisão validada.",
+        "Aprovação formal da tarefa e da revisão final da Sprint 1 recebida do desenvolvedor em 2026-12-08.",
+        "Suíte completa de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/finished/sprint-01.json",
+        "README.md",
+        "frontend/e2e/smoke.spec.ts",
+        "frontend/package-lock.json",
+        "frontend/package.json",
+        "frontend/src/App.test.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/app-shell.tsx",
+        "frontend/src/components/layout/breadcrumbs.tsx",
+        "frontend/src/components/ui/input-field.test.tsx",
+        "frontend/src/components/ui/input-field.tsx",
+        "frontend/src/features/home/home-page.tsx",
+        "frontend/src/index.css",
+        "frontend/src/main.tsx"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-08T21:15:18-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-frontend",
+        "make test-frontend"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-08T16:09:19-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint passou.",
+          "result": "passed",
+          "date": "2026-12-08T16:09:19-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-frontend",
+          "output": "4 testes Vitest passaram.",
+          "result": "passed",
+          "date": "2026-12-08T16:09:19-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make format-check",
+          "output": "Ruff format e Prettier passaram.",
+          "result": "passed",
+          "date": "2026-12-08T16:09:19-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "4 testes Chromium passaram, incluindo teclado e menu nas larguras de 320, 768 e 1440 px. As imagens Docker foram construídas e 6 testes de backend passaram no ambiente isolado.",
+          "result": "passed",
+          "date": "2026-12-08T16:09:19-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Suíte completa aprovada com 7 testes Vitest, 14 testes de backend no ambiente integrado, 8 testes Chromium e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-08T21:15:18-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": []
+    }
+  },
+  {
+    "id": "AUTH-104",
+    "title": "Telas de cadastro, login, recuperação e reset, guardas de rota e integração de sessão",
+    "description": "Telas de cadastro, login, recuperação e reset, guardas de rota e integração de sessão. Depende de AUTH-102, AUTH-103 e UI-101.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [
+      "AUTH-102",
+      "AUTH-103",
+      "UI-101"
+    ],
+    "skills": [
+      "vercel-react-best-practices",
+      "shadcn",
+      "frontend-design",
+      "project-security",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Fluxos completos com formulários e erros acessíveis.",
+      "Requisições concorrentes compartilham a renovação em curso.",
+      "Acesso direto às rotas obedece ao RBAC, com validação independente na API.",
+      "Logout limpa a memória e os dados privados.",
+      "Recuperação demonstrável no Mailpit.",
+      "Documentar autenticação e execução."
+    ],
+    "progress": {
+      "description": "Tarefa finalizada após aprovação humana e validação completa da Sprint 1.",
+      "completed_steps": [
+        "Dependências, critérios, revisões, Skills e fluxo de autenticação conferidos.",
+        "Implementados login, cadastro, pedido de recuperação e redefinição com Zod, campos compartilhados e feedback acessível.",
+        "Integrados Axios, Zustand em memória, renovação compartilhada entre leituras, limpeza de cache no logout e guardas com autorização independente na API.",
+        "Validado o fluxo no Chromium com PostgreSQL e Mailpit reais e conferidos os formulários em 320, 768 e 1440 px.",
+        "Adicionado cenário de acesso administrativo do master e carregamento sob demanda das telas de autenticação.",
+        "Confirmado o acesso real do master. Corrigida a sincronização do teste de recuperação durante a transição de rota e verificada a espera por renovação antes do primeiro envio de uma escrita.",
+        "Suíte completa aprovada na versão final, com 6 testes Vitest, 14 testes de backend em ambiente integrado e 8 testes Chromium, inclusive recuperação via Mailpit e autorização do master.",
+        "Validados build Vite e imagens Docker e concluída a revisão visual em celular, tablet e desktop.",
+        "Movido o manifesto inteiro para analyse para revisão final, preservando os campos de revisão humana.",
+        "Feedback da conversa atendido: / abre o login para visitante, com acesso a cadastro e recuperação; uma sessão ativa abre /app.",
+        "Diagnóstico da API preservado em /status e alias /entrar mantido. Rotas privadas e fluxo de saída encaminham ao login na raiz.",
+        "Atualizados o frontend e o backend de desenvolvimento em 127.0.0.1:5173. Configurada a chave local fora do Git e migrado o banco local vazio; navegação verificada diretamente no Chromium.",
+        "Feedback da conversa atendido: marca alinhada ao canto superior esquerdo e card do login mais próximo do centro da página. Layout conferido na stack local em 320, 768 e 1440 px.",
+        "Aprovação explícita da AUTH-104 recebida na conversa em 2026-12-08 para a revisão validada em c57533a.",
+        "Aprovação formal da tarefa e da revisão final da Sprint 1 recebida do desenvolvedor em 2026-12-08.",
+        "Suíte completa de fechamento aprovada e manifesto movido para .AI/finished."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/finished/sprint-01.json",
+        "README.md",
+        "backend/app/auth/routes.py",
+        "backend/tests/test_auth.py",
+        "backend/tests/test_recovery.py",
+        "frontend/e2e/auth.spec.ts",
+        "frontend/package-lock.json",
+        "frontend/package.json",
+        "frontend/src/App.tsx",
+        "frontend/src/features/account/account-page.tsx",
+        "frontend/src/features/auth/auth-layout.tsx",
+        "frontend/src/features/auth/auth-pages.tsx",
+        "frontend/src/features/auth/guards.tsx",
+        "frontend/src/features/auth/session.test.tsx",
+        "frontend/src/features/auth/session.ts",
+        "frontend/src/features/home/home-page.tsx",
+        "frontend/src/lib/query-client.ts",
+        "frontend/src/main.tsx",
+        "scripts/test_stack.sh",
+        "frontend/e2e/smoke.spec.ts",
+        "frontend/src/App.test.tsx",
+        "frontend/src/components/layout/app-shell.tsx"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-08T21:15:18-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make typecheck",
+        "make lint-frontend",
+        "make test-frontend",
+        "make test-e2e"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make validate",
+          "output": "14 testes de backend e 7 de 8 testes Chromium passaram. O cenário de recuperação interrompeu a suíte antes de make build.",
+          "result": "failed",
+          "date": "2026-12-08T16:53:03-03:00",
+          "error_summary": "O teste preencheu o campo da tela anterior durante a transição assíncrona para recuperação. Adicionada espera pela renderização do formulário correto."
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy sem erros em 30 arquivos e TypeScript sem erros.",
+          "result": "passed",
+          "date": "2026-12-08T16:54:24-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint passou.",
+          "result": "passed",
+          "date": "2026-12-08T16:54:24-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-frontend",
+          "output": "6 testes Vitest passaram, incluindo renovação concorrente, ausência de repetição de escritas, limpeza de cache e revogação no logout.",
+          "result": "passed",
+          "date": "2026-12-08T16:54:24-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "14 testes de backend e 8 testes Chromium passaram no ambiente isolado com PostgreSQL e Mailpit. Confirmados acesso do master, bloqueio de colaborador, recuperação e logout.",
+          "result": "passed",
+          "date": "2026-12-08T16:54:24-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Suíte acumulada passou: sprints, Ruff/ESLint, tipos, formatação, Pytest, Vitest, Chromium, Vite e imagens Docker.",
+          "result": "passed",
+          "date": "2026-12-08T16:54:24-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript passaram.",
+          "result": "passed",
+          "date": "2026-12-08T17:02:32-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint passou.",
+          "result": "passed",
+          "date": "2026-12-08T17:02:32-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes passaram, incluindo a entrada pelo login na raiz e os links de cadastro e recuperação.",
+          "result": "passed",
+          "date": "2026-12-08T17:02:32-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "14 testes de backend e 8 Chromium passaram em stack isolada. Login na raiz, encaminhamento da sessão ativa e rotas de autenticação preservados.",
+          "result": "passed",
+          "date": "2026-12-08T17:02:32-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Suíte completa passou, incluindo esquema, lint, tipos, formatação, Pytest, Vitest, Chromium e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-08T17:02:32-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Verificação da stack local",
+          "output": "Chromium abriu login, cadastro, recuperação e diagnóstico em 127.0.0.1:5173; refresh anônimo respondeu 401 e Alembic confirmou 0002_auth_attempts (head).",
+          "result": "passed",
+          "date": "2026-12-08T17:02:32-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make typecheck",
+          "output": "Mypy e TypeScript passaram.",
+          "result": "passed",
+          "date": "2026-12-08T17:07:44-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make lint-frontend",
+          "output": "ESLint passou.",
+          "result": "passed",
+          "date": "2026-12-08T17:07:44-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-frontend",
+          "output": "7 testes Vitest passaram.",
+          "result": "passed",
+          "date": "2026-12-08T17:07:44-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make test-e2e",
+          "output": "14 testes backend em PostgreSQL/Mailpit e 8 testes Chromium passaram.",
+          "result": "passed",
+          "date": "2026-12-08T17:07:44-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Suíte completa passou, incluindo os builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-08T17:07:44-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Verificação visual local",
+          "output": "Chromium em 1440×900, 768×1024 e 320×680: marca alinhada a 32/32/20 px da esquerda, card centralizado na horizontal, reposicionado para 209/225/147 px do topo e sem overflow horizontal.",
+          "result": "passed",
+          "date": "2026-12-08T17:07:44-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Suíte completa aprovada com 7 testes Vitest, 14 testes de backend no ambiente integrado, 8 testes Chromium e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-08T21:15:18-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "pedido": "Abrir o login como tela principal e oferecer acesso ao cadastro e à recuperação de senha.",
+          "resultado": "O login passou a abrir em /, com links para cadastro e recuperação. O diagnóstico da API foi movido para /status.",
+          "commit": "68aac3c"
+        },
+        {
+          "pedido": "Colocar a logo e o nome do ReservaFlow no canto superior esquerdo e descer um pouco o card de login.",
+          "resultado": "O alinhamento da marca e a posição do formulário foram corrigidos e verificados em desktop, tablet e celular.",
+          "commit": "c57533a"
+        }
+      ]
+    }
+  }
+]

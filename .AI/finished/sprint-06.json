@@ -1,0 +1,238 @@
+[
+  {
+    "id": "UI-601",
+    "title": "Redesign do ReservaFlow",
+    "description": "Implementar o escopo visual e funcional solicitado com prototipo.html e telas/ sobre as rotas e contratos atuais.",
+    "status": "finished",
+    "priority": "high",
+    "dependencies": [],
+    "skills": [
+      "task-execution",
+      "frontend-design",
+      "project-architecture",
+      "shadcn",
+      "vercel-react-best-practices",
+      "project-testing"
+    ],
+    "acceptance_criteria": [
+      "Preservar fluxos, campos, permissões e validações dos perfis.",
+      "Aplicar sidebar, logout e destinos por perfil.",
+      "Reagendar em página própria com atualização atômica existente.",
+      "Criar e editar recursos em páginas próprias preservando o envio único.",
+      "Alinhar campos e exibir datas e horários em pt-BR e America/Bahia.",
+      "Reproduzir a referência com dados reais e interface responsiva e acessível.",
+      "Executar validação acumulada e registrar verificação visual e limitações."
+    ],
+    "progress": {
+      "description": "Sprint 6 concluída com aprovação humana e validação de fechamento. Branch pronta para integração por fast-forward à main local.",
+      "completed_steps": [
+        "Conferidas instruções, especificação, planejamento anterior, base Git e referências disponíveis.",
+        "Atualizados tokens, campos, modais, navegação por perfil, autenticação e perfil.",
+        "Aplicado o redesign às jornadas do colaborador e da administração. Reagendamento e editor de recursos têm rotas dedicadas.",
+        "Atualizadas jornadas Playwright para testar as novas rotas, slots selecionáveis e entradas de data em português.",
+        "Corrigido seletor exato de senha separando o indicador de obrigatoriedade da label.",
+        "Ajustadas as cores do gráfico, as linhas do editor semanal e a apresentação do upload após a comparação visual.",
+        "Executadas as validações completas no estado final e verificadas as jornadas por perfil.",
+        "Geradas e comparadas 42 capturas usando dados de teste da API em um ambiente Compose descartável.",
+        "Atendido o feedback de revisão sobre afastar o rodapé dos modais. Adicionados 12 px de margem superior e retirado o recuo inferior que deslocava o rodapé. Capturas verificadas.",
+        "Atendida a especificação do feedback para os cadastros e edições. O rodapé fica abaixo do corpo rolável, com 24 px após os campos e textos de ajuda em Novo administrador e Editar administrador.",
+        "Atendido o feedback sobre as demais telas. Seção de ações separada na criação e edição de recursos, no perfil, na criação da conta, na redefinição de senha e na reserva e no reagendamento do colaborador. Ações fixas abaixo do corpo rolável na nova reserva administrativa.",
+        "Atendido o feedback sobre a persistência do problema na instância local. O frontend executava uma imagem antiga. Recriado apenas esse contêiner com o build validado e verificado o cadastro público em Chromium.",
+        "Registrada a aprovação humana do redesign e a autorização para integrar a Sprint 6 à main.",
+        "Executada e aprovada a suíte completa de fechamento sobre a versão aprovada do redesign."
+      ],
+      "pending_steps": [],
+      "modified_files": [
+        ".AI/finished/sprint-06.json",
+        ".AI/metrics/REPORT.md",
+        ".AI/metrics/token-usage.jsonl",
+        ".AI/planning/SPRINT-06.md",
+        "README.md",
+        "docs/architecture.md",
+        "frontend/e2e/administrators.spec.ts",
+        "frontend/e2e/auth.spec.ts",
+        "frontend/e2e/catalog.spec.ts",
+        "frontend/e2e/categories.spec.ts",
+        "frontend/e2e/collaborators.spec.ts",
+        "frontend/e2e/navigation.spec.ts",
+        "frontend/e2e/profile.spec.ts",
+        "frontend/src/App.test.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/app-shell.tsx",
+        "frontend/src/components/layout/navigation.ts",
+        "frontend/src/components/ui/avatar.tsx",
+        "frontend/src/components/ui/card.tsx",
+        "frontend/src/components/ui/data-table.tsx",
+        "frontend/src/components/ui/date-field.tsx",
+        "frontend/src/components/ui/form-dialog.tsx",
+        "frontend/src/components/ui/input-field.tsx",
+        "frontend/src/components/ui/metric-card.tsx",
+        "frontend/src/components/ui/page-header.tsx",
+        "frontend/src/components/ui/status-badge.tsx",
+        "frontend/src/features/account/account-page.tsx",
+        "frontend/src/features/account/profile-form.tsx",
+        "frontend/src/features/auth/auth-layout.tsx",
+        "frontend/src/features/auth/auth-pages.tsx",
+        "frontend/src/features/catalog/catalog-detail.tsx",
+        "frontend/src/features/catalog/catalog-page.tsx",
+        "frontend/src/features/categories/categories-page.tsx",
+        "frontend/src/features/categories/category-form.tsx",
+        "frontend/src/features/dashboard/collaborator-dashboard.tsx",
+        "frontend/src/features/dashboard/dashboard-overview.tsx",
+        "frontend/src/features/dashboard/reservation-chart.tsx",
+        "frontend/src/features/reservations/admin-reservations-page.tsx",
+        "frontend/src/features/reservations/booking-form.tsx",
+        "frontend/src/features/reservations/collaborator-booking-form.tsx",
+        "frontend/src/features/reservations/own-reservations-page.tsx",
+        "frontend/src/features/reservations/reservation-data.ts",
+        "frontend/src/features/reservations/reservation-status.tsx",
+        "frontend/src/features/reservations/time-slot-grid.tsx",
+        "frontend/src/features/resources/resource-form.tsx",
+        "frontend/src/features/resources/resources-page.tsx",
+        "frontend/src/features/resources/weekly-hours.tsx",
+        "frontend/src/features/user-management/managed-user-form.tsx",
+        "frontend/src/features/user-management/managed-users-page.tsx",
+        "frontend/src/index.css",
+        "scripts/tests/test_validate_sprints.py",
+        "scripts/token_metrics.py",
+        "scripts/validate_sprints.py"
+      ],
+      "blockers": [],
+      "last_updated_at": "2026-12-09T17:07:22.528439-03:00"
+    },
+    "validation": {
+      "commands": [
+        "make validate"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "command": "make validate",
+          "output": "Lint, tipagem, formatação, 10 testes locais, 7 testes Vitest e 47 testes integrados passaram. Playwright falhou em seletores exatos de senha com o marcador na label. Quatro testes smoke passaram; o build final e o teste separado de retomada do scheduler não rodaram nesta tentativa.",
+          "result": "failed",
+          "date": "2026-12-09T18:39:39.646728+00:00",
+          "error_summary": "getByLabel de senha não encontrava o campo porque Playwright incluía o marcador de obrigatoriedade no texto da label."
+        },
+        {
+          "command": "make validate",
+          "output": "Processo encerrado pela sessão de execução antes do resultado E2E. Os 47 testes integrados passaram. O projeto descartável da tentativa foi removido.",
+          "result": "failed",
+          "date": "2026-12-09T15:49:40.941642-03:00",
+          "error_summary": "Sessão de execução interrompida, sem resultado de Chromium, scheduler e build final."
+        },
+        {
+          "command": "make validate",
+          "output": "Aprovado antes do último ajuste visual no upload. Lint, tipagem e formato passaram, assim como 10 testes locais, 47 integrados, 7 Vitest, 13 Chromium, retomada do scheduler e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-09T15:49:40.941642-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Aprovado na versão final. 6 sprints e 21 tasks válidas, lint, tipagem e formato aprovados, 10 testes locais, 47 testes de integração em Compose, 7 testes Vitest, 13 jornadas Playwright Chromium, teste separado de retomada do scheduler e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-09T16:31:54.355299-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Validação visual em Chromium com Compose isolado",
+          "output": "35 capturas desktop em 1440 px e 7 capturas mobile em 390 px. Comparação com os PNGs e com a estrutura do protótipo. Conferidos viewports de 1440, 1301, 1024, 768 e 390 px, inclusive o rodapé do diálogo de reserva em altura reduzida.",
+          "result": "passed",
+          "date": "2026-12-09T16:31:54.355299-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Validação visual em Chromium com Compose isolado",
+          "output": "Na primeira implementação, a margem negativa e o recuo inferior deslocavam a faixa de ações e a distância observada entre o último campo e o rodapé era de 8 px. O resultado foi reproduzido com o corpo rolado até o fim.",
+          "result": "failed",
+          "date": "2026-12-09T16:45:33.884832-03:00",
+          "error_summary": "O espaçamento efetivo ficou abaixo de 24 px no cenário de verificação."
+        },
+        {
+          "command": "make validate",
+          "output": "Lint, tipagem, formatação, 10 testes locais, 47 testes integrados, 7 Vitest, 13 jornadas Chromium, scheduler e builds Vite e Docker aprovados após o ajuste.",
+          "result": "passed",
+          "date": "2026-12-09T16:45:33.884832-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Validação visual em Chromium com Compose isolado",
+          "output": "Medidos 28 px ao chegar ao final do conteúdo, entre o campo Finalidade e a borda do rodapé no modal administrativo em desktop. Em 390 × 700 px, o rodapé continuou visível e com 12 px de margem superior. As 42 capturas foram atualizadas.",
+          "result": "passed",
+          "date": "2026-12-09T16:45:33.884832-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Aprovado após o ajuste nos formulários de cadastro e edição. Lint, tipagem, formatação, 10 testes locais, 7 Vitest, 47 testes integrados, 13 jornadas Chromium, scheduler e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-09T16:52:30.655380-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Validação visual em Chromium com Compose isolado",
+          "output": "Medidos 24 px entre o último campo ou texto de ajuda e o rodapé tanto em Novo administrador como em Editar administrador, a 1301 × 614 e 390 × 500 px. As ações permaneceram visíveis durante a rolagem. Foram atualizadas as 42 capturas do redesign.",
+          "result": "passed",
+          "date": "2026-12-09T16:52:30.655380-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Validação visual em Chromium com Compose isolado",
+          "output": "Os formulários em página passaram na primeira captura. O localizador do corpo rolável da reserva administrativa ainda procurava um ancestral do rodapé. A captura foi repetida usando o formulário como referência.",
+          "result": "failed",
+          "date": "2026-12-09T16:59:28.048125-03:00",
+          "error_summary": "Localizador de medição incompatível com a nova posição do rodapé."
+        },
+        {
+          "command": "make validate",
+          "output": "Lint, tipagem, formatação, 10 testes locais, 7 Vitest, 47 testes integrados, 13 jornadas Chromium, retomada do scheduler e builds Vite e Docker aprovados.",
+          "result": "passed",
+          "date": "2026-12-09T16:59:28.048125-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Validação visual em Chromium com Compose isolado",
+          "output": "Confirmados 24 px antes das ações nos formulários de conta, senha, perfil, nova reserva do colaborador, reagendamento e cadastro e edição de recursos em 1440 e 390 px. Conferida a nova reserva administrativa com rodapé fora do corpo rolável. Atualizadas 42 capturas de referência.",
+          "result": "passed",
+          "date": "2026-12-09T16:59:28.048125-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "Verificação dos assets e do cadastro público no Compose local",
+          "output": "O frontend local passou a servir index-B0qrQPI6.js e index-C3n_LIFH.css, correspondentes ao build aprovado no make validate. O proxy /health respondeu OK, e os IDs dos demais serviços foram preservados. O Chromium mediu 24 px de separação em /cadastro a 1301 × 614 e 390 × 700 px. Nenhum teste modificou dados do banco local.",
+          "result": "passed",
+          "date": "2026-12-09T17:02:48.762891-03:00",
+          "error_summary": null
+        },
+        {
+          "command": "make validate",
+          "output": "Validação de fechamento aprovada. 6 sprints e 21 tasks válidas, lint, tipagem, formatação, 10 testes locais, 7 Vitest, 47 testes integrados, 13 jornadas Chromium, retomada do scheduler e builds Vite e Docker.",
+          "result": "passed",
+          "date": "2026-12-09T17:07:22.528439-03:00",
+          "error_summary": null
+        }
+      ]
+    },
+    "review": {
+      "status": "approved",
+      "feedback": [
+        {
+          "pedido": "Só falta apenas um ajuste, que é afastar o footer do body do modal."
+        },
+        {
+          "pedido": "O problema do modal está sendo nos cadastros e edição. As imagens mostram o rodapé encostado no e-mail em Editar administrador e no texto de ajuda da senha em Novo administrador."
+        },
+        {
+          "pedido": "Ainda tem outras páginas de cadastros e edição que precisam da correção."
+        },
+        {
+          "pedido": "O rodapé ainda continua colado com os campos de cadastro e edição. Isso ocorre em todos os formulários."
+        },
+        {
+          "decisao": "Redesign aprovado pelo desenvolvedor, com autorização para mesclar a Sprint 6 na main.",
+          "data": "2026-12-09T17:04:48.784711-03:00"
+        }
+      ]
+    }
+  }
+]
